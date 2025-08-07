@@ -430,17 +430,29 @@ return "I completely understand - sometimes you just want the return handled! Yo
 }
 }
 
-// Step 4: Final order processing
+// Step 4: Handle questions about alternative shoes
 if (window.conversationState.alternativeOffered && !window.conversationState.finalizing) {
+// Handle requests for shoe details
+if (message.includes('detail') || message.includes('what') || message.includes('tell me more') || message.includes('describe') || message.includes('which') || message.includes('what kind') || message.includes('type') || message.includes('style') || message.includes('model')) {
+return "These are from our newest collection made with premium organic materials that are specifically designed for comfort. They match all the characteristics you originally wanted but with much softer construction. I think you'll find them so much more comfortable! Would you like me to place the order for you?";
+}
+
+// Handle return policy questions for new shoes
+if (message.includes('return') && (message.includes('can i') || message.includes('able to') || message.includes('them') || message.includes('new') || message.includes('these'))) {
+return "I'm so glad you asked! Yes, absolutely - these would come with the same generous 30-day return policy and completely free prepaid return labels, just like all our shoes. You'd have plenty of time to try them at home and make sure they're perfect for you. Would you like me to go ahead and place the order?";
+}
+
+// Final order processing
+if (message.includes('yes') || message.includes('sure') || message.includes('okay') || message.includes('ok') || message.includes('yep') || message.includes('yeah') || message.includes('proceed') || message.includes('order') || message.includes('place')) {
 window.conversationState.finalizing = true;
-if (message.includes('yes') || message.includes('sure') || message.includes('okay') || message.includes('ok') || message.includes('yep') || message.includes('yeah') || message.includes('proceed') || message.includes('order')) {
 return {
 type: 'proactive',
 initial: "Excellent! I'm pleased we can get you something much more comfortable.",
 searching: "AI Assistant processing new order...",
 followUp: "Perfect! Your new comfortable shoes are on their way, and I'm sending the email confirmation now. They should arrive within 3-5 business days. Is there anything else I can help you with?"
 };
-} else {
+} else if (message.includes('no') || message.includes('not sure') || message.includes('think about')) {
+window.conversationState.finalizing = true;
 return "I understand you want to think about it - that's perfectly fine! Your return is all processed. Is there anything else I can help you with today?";
 }
 }
